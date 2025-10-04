@@ -135,7 +135,7 @@ Make sure:
           try {
             const base64 = await urlToDataUrl(line.image);
             const result = await websim.imageGen({
-              prompt: "Make this character's mouth open as if talking or speaking. Keep the art style, colors, and character details identical to the input image. The background must be transparent.",
+              prompt: "Make this character's mouth open as if talking or speaking, keep the same art style and colors. The result should be as close to the original image as possible, but with an open mouth. The background must be transparent.",
               image_inputs: [{ url: base64 }],
               transparent: true
             });
