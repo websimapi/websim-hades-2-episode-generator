@@ -135,8 +135,9 @@ Make sure:
           try {
             const base64 = await urlToDataUrl(line.image);
             const result = await websim.imageGen({
-              prompt: "Make this character's mouth open as if talking or speaking, keep the same art style and colors",
-              image_inputs: [{ url: base64 }]
+              prompt: "Make this character's mouth open as if talking or speaking. Keep the art style, colors, and character details identical to the input image. The background must be transparent.",
+              image_inputs: [{ url: base64 }],
+              transparent: true
             });
             const talkingImageUrl = result.url;
             talkingFrameCache.set(line.image, talkingImageUrl);
@@ -192,13 +193,13 @@ Make sure:
   return /* @__PURE__ */ jsxDEV("div", { className: "container", children: [
     /* @__PURE__ */ jsxDEV("h1", { children: "Hades 2 Episode Generator" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 212,
+      lineNumber: 213,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "character-select-screen", children: [
       /* @__PURE__ */ jsxDEV("h2", { children: "Select Characters" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 215,
+        lineNumber: 216,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "character-grid", children: characters.map((character) => /* @__PURE__ */ jsxDEV(
@@ -217,14 +218,14 @@ Make sure:
               false,
               {
                 fileName: "<stdin>",
-                lineNumber: 224,
+                lineNumber: 225,
                 columnNumber: 29
               },
               this
             ),
             /* @__PURE__ */ jsxDEV("div", { className: "character-name", children: character.name }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 228,
+              lineNumber: 229,
               columnNumber: 29
             }, this)
           ]
@@ -233,13 +234,13 @@ Make sure:
         true,
         {
           fileName: "<stdin>",
-          lineNumber: 219,
+          lineNumber: 220,
           columnNumber: 25
         },
         this
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 217,
+        lineNumber: 218,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "selected-characters", children: [1, 2].map((slotNum) => /* @__PURE__ */ jsxDEV(
@@ -253,12 +254,12 @@ Make sure:
               slotNum
             ] }, void 0, true, {
               fileName: "<stdin>",
-              lineNumber: 240,
+              lineNumber: 241,
               columnNumber: 29
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "slot-character", children: selectedSlots[slotNum] || "Select Character" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 241,
+              lineNumber: 242,
               columnNumber: 29
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "slot-portrait", children: selectedSlots[slotNum] && /* @__PURE__ */ jsxDEV(
@@ -271,13 +272,13 @@ Make sure:
               false,
               {
                 fileName: "<stdin>",
-                lineNumber: 246,
+                lineNumber: 247,
                 columnNumber: 37
               },
               this
             ) }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 244,
+              lineNumber: 245,
               columnNumber: 29
             }, this)
           ]
@@ -286,24 +287,24 @@ Make sure:
         true,
         {
           fileName: "<stdin>",
-          lineNumber: 235,
+          lineNumber: 236,
           columnNumber: 25
         },
         this
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 233,
+        lineNumber: 234,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 214,
+      lineNumber: 215,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "prompt-section", children: [
       /* @__PURE__ */ jsxDEV("label", { htmlFor: "dialogue-prompt", children: "Dialogue Prompt:" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 258,
+        lineNumber: 259,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -318,14 +319,14 @@ Make sure:
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 259,
+          lineNumber: 260,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 257,
+      lineNumber: 258,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "cta-bar", children: [
@@ -333,7 +334,7 @@ Make sure:
         /* @__PURE__ */ jsxDEV("div", { className: "toggle-container", children: [
           /* @__PURE__ */ jsxDEV("label", { htmlFor: "spoiler-toggle", children: "Include Spoilers" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 270,
+            lineNumber: 271,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("label", { className: "switch", children: [
@@ -349,30 +350,30 @@ Make sure:
               false,
               {
                 fileName: "<stdin>",
-                lineNumber: 272,
+                lineNumber: 273,
                 columnNumber: 29
               },
               this
             ),
             /* @__PURE__ */ jsxDEV("span", { className: "slider round" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 278,
+              lineNumber: 279,
               columnNumber: 29
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 271,
+            lineNumber: 272,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 269,
+          lineNumber: 270,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "toggle-container", children: [
           /* @__PURE__ */ jsxDEV("label", { htmlFor: "talking-toggle", children: "Talking Animation" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 282,
+            lineNumber: 283,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("label", { className: "switch", children: [
@@ -388,61 +389,61 @@ Make sure:
               false,
               {
                 fileName: "<stdin>",
-                lineNumber: 284,
+                lineNumber: 285,
                 columnNumber: 29
               },
               this
             ),
             /* @__PURE__ */ jsxDEV("span", { className: "slider round" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 290,
+              lineNumber: 291,
               columnNumber: 29
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 283,
+            lineNumber: 284,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 281,
+          lineNumber: 282,
           columnNumber: 22
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 268,
+        lineNumber: 269,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("button", { onClick: generateDialogue, children: "Generate Dialogue" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 294,
+        lineNumber: 295,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 267,
+      lineNumber: 268,
       columnNumber: 13
     }, this),
     loading && /* @__PURE__ */ jsxDEV("div", { className: "loading", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "spinner" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 299,
+        lineNumber: 300,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("p", { children: loadingMessage }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 300,
+        lineNumber: 301,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 298,
+      lineNumber: 299,
       columnNumber: 17
     }, this),
     dialogue && /* @__PURE__ */ jsxDEV("div", { className: "dialogue-container", children: [
       /* @__PURE__ */ jsxDEV("h2", { children: "Generated Dialogue" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 306,
+        lineNumber: 307,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("div", { id: "dialogue-lines", children: dialogue.map((line, index) => /* @__PURE__ */ jsxDEV("div", { className: "dialogue-line", children: [
@@ -460,49 +461,49 @@ Make sure:
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 311,
+            lineNumber: 312,
             columnNumber: 37
           },
           this
         ) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 310,
+          lineNumber: 311,
           columnNumber: 33
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "dialogue-line-right", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "dialogue-character", children: line.character }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 321,
+            lineNumber: 322,
             columnNumber: 37
           }, this),
           /* @__PURE__ */ jsxDEV("textarea", { className: "dialogue-edit", value: line.text, onChange: (e) => updateLineText(index, e.target.value) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 322,
+            lineNumber: 323,
             columnNumber: 37
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 320,
+          lineNumber: 321,
           columnNumber: 33
         }, this)
       ] }, index, true, {
         fileName: "<stdin>",
-        lineNumber: 309,
+        lineNumber: 310,
         columnNumber: 29
       }, this)) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 307,
+        lineNumber: 308,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 305,
+      lineNumber: 306,
       columnNumber: 17
     }, this),
     showVideo && dialogue && /* @__PURE__ */ jsxDEV("div", { className: "video-container", children: [
       /* @__PURE__ */ jsxDEV("h2", { children: "Video Preview" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 332,
+        lineNumber: 333,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("div", { id: "player-wrapper", children: /* @__PURE__ */ jsxDEV(
@@ -523,18 +524,18 @@ Make sure:
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 334,
+          lineNumber: 335,
           columnNumber: 25
         },
         this
       ) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 333,
+        lineNumber: 334,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 331,
+      lineNumber: 332,
       columnNumber: 17
     }, this),
     imagePicker.openIndex > -1 && /* @__PURE__ */ jsxDEV("div", { className: "image-picker-backdrop", onClick: closeImagePicker, children: /* @__PURE__ */ jsxDEV("div", { className: "image-picker", onClick: (e) => e.stopPropagation(), children: [
@@ -542,12 +543,12 @@ Make sure:
         "Choose image for ",
         /* @__PURE__ */ jsxDEV("span", { className: "upper", children: dialogue[imagePicker.openIndex].character }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 354,
+          lineNumber: 355,
           columnNumber: 46
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 354,
+        lineNumber: 355,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "image-picker-grid", children: imagePicker.options.map((opt, i) => {
@@ -556,46 +557,46 @@ Make sure:
         return /* @__PURE__ */ jsxDEV("button", { className: "image-option", onClick: () => selectImageForLine(opt), children: [
           /* @__PURE__ */ jsxDEV("img", { src: imgPath, alt: label }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 361,
+            lineNumber: 362,
             columnNumber: 41
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "image-label", children: label }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 362,
+            lineNumber: 363,
             columnNumber: 41
           }, this)
         ] }, i, true, {
           fileName: "<stdin>",
-          lineNumber: 360,
+          lineNumber: 361,
           columnNumber: 37
         }, this);
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 355,
+        lineNumber: 356,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("button", { className: "close-picker", onClick: closeImagePicker, children: "Close" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 367,
+        lineNumber: 368,
         columnNumber: 25
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 353,
+      lineNumber: 354,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 352,
+      lineNumber: 353,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 211,
+    lineNumber: 212,
     columnNumber: 9
   }, this);
 }
 createRoot(document.getElementById("app")).render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 375,
+  lineNumber: 376,
   columnNumber: 51
 }));
