@@ -5,10 +5,17 @@ const TalkingCharacter = ({ line }) => {
   const frame = useCurrentFrame();
   const showTalking = line.talkingImage && Math.floor(frame / 6) % 2 === 0;
   const imageSrc = showTalking ? line.talkingImage : line.image;
+  const getFinalSrc = (src) => {
+    if (!src) return void 0;
+    if (src.startsWith("http") || src.startsWith("data:")) {
+      return src;
+    }
+    return staticFile(src);
+  };
   return /* @__PURE__ */ jsxDEV(
     Img,
     {
-      src: imageSrc.startsWith("data:") ? imageSrc : staticFile(imageSrc),
+      src: getFinalSrc(imageSrc),
       style: {
         position: "absolute",
         top: 0,
@@ -22,7 +29,7 @@ const TalkingCharacter = ({ line }) => {
     false,
     {
       fileName: "<stdin>",
-      lineNumber: 10,
+      lineNumber: 18,
       columnNumber: 9
     }
   );
@@ -40,7 +47,7 @@ const DialogueComposition = ({ dialogue }) => {
       children: [
         /* @__PURE__ */ jsxDEV(TalkingCharacter, { line }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 37,
+          lineNumber: 45,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV(
@@ -71,11 +78,11 @@ const DialogueComposition = ({ dialogue }) => {
                 transform: "translateY(50%)"
               }, children: line.character.toUpperCase() }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 49,
+                lineNumber: 57,
                 columnNumber: 33
               }) }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 48,
+                lineNumber: 56,
                 columnNumber: 29
               }),
               /* @__PURE__ */ jsxDEV(
@@ -100,7 +107,7 @@ const DialogueComposition = ({ dialogue }) => {
                 false,
                 {
                   fileName: "<stdin>",
-                  lineNumber: 67,
+                  lineNumber: 75,
                   columnNumber: 29
                 }
               )
@@ -110,7 +117,7 @@ const DialogueComposition = ({ dialogue }) => {
           true,
           {
             fileName: "<stdin>",
-            lineNumber: 38,
+            lineNumber: 46,
             columnNumber: 25
           }
         )
@@ -120,16 +127,16 @@ const DialogueComposition = ({ dialogue }) => {
     true,
     {
       fileName: "<stdin>",
-      lineNumber: 29,
+      lineNumber: 37,
       columnNumber: 21
     }
   ) }, index, false, {
     fileName: "<stdin>",
-    lineNumber: 28,
+    lineNumber: 36,
     columnNumber: 17
   })) }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 26,
+    lineNumber: 34,
     columnNumber: 9
   });
 };
